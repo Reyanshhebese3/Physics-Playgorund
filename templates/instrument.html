@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Playground - Instruments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .instrument-container {
+            max-width: 1000px;
+            margin:40px auto;
+            padding: 25px;
+        }
+        .instrument-section {
+            background: white;
+            color: #18334a;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12)
+        }
+        .instrument-section h2 {
+            margin-bottom: 15px;
+        }
+
+        .instrument-section button {
+            background: #ffb52e;
+            border: none;
+            padding: 12px 22px;
+            margin: 8px 5px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .instrument-section button:hover {
+            transform: scale(1.06);
+        }
+
+        .display {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        input[type="range"] {
+            width: 100%;
+            margin: 15px 0;
+        }
+        .scale {
+            height: 45px;
+            border: 2px solid #18334a;
+            background: repeating-linear-gradient(
+                10deg,
+                white 0px,
+                white 18px,
+                #18334a 19px,
+                white 20px,
+            );
+            margin: 20px 0;
+        }
+
+        .thermometer {
+            width: 25px;
+            height: 180px;
+            border: 3px solid #18334a;
+            border-radius: 20px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .temperature-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: #ef4444;
+            height: 50%;
+            transition: 0.3s;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<a href="/" class="back-button">← Back </a>
+
+<div class="instrument-container">
+    <h1>Physics Instruments Lab</h1>
+    <p>Explore, experiment, and learn about physics!</p>
+    {% if instrument_id == "protractor" %}
+    <section class="instrument-section">
+        <h2> Protractor</h2>
+        <p>Explore angles by changing the slider</p>
+
+        <input type="range" min="0" max="180" value="90"
+            id="angleSlider"
+            oninput="updateAngle()"
+        />
+        <div class="display" id="angleValue">90</div>
+
+        <svg width="100%" height="190" viewBox="0 0 320 190">
+            <path d="M 30 160 A 130 0 0 1 290 160"
+                fill="none" stroke="#18334a" stroke-width="3"/>
+            
+            <line x1="160" y1="160" x2="290" y2="160"
+                stroke="#18334a" stroke-width="3"/>
+            
+            <line id="angleLine"
+                x1="160" y1="160" x2="160" y2="30"
+                stroke="#ef4444" stroke-width="4"/>
+        </svg>
+
+    </section>
+    {% endif %}
+    {% if instrument_id == "spring" %}
+    <section class="instrument-section">
+        <h2>Spring Balance</h2>
+        <p>Explore the spring balance measures forces</p>
+        <input type="range" min="0" max="10" value="2"
+            id="weightSlider"
+            oninput="updateWeight()"
+        />
+        <div class="display" id="weightvalue">2 N</div>
+        <p>Force: <span id="forceValue">2</span> Newtons</p>
+     
+    </section>
+    {% endif %}
+    {% if instrument_id == "protractor" %}
+    <section class="instrument-section">
+        <h2> Thermometer</h2>
+        <p>Change the temperature using the slider</p>
+
+        <div class="thermometer">
+            <div class="temperature-fill" id="tempFill"></div>
+        </div>
+
+        <input type="range" min="0" max="100" value="50"
+            id="tempSlider"
+            oninput="updateTemperature()">
+        
+        <div class="display" id="tempValue">50°C</div>    
+    </section>
+    {% endif %}
+    
+
+</div>
+
+<script>
+    let seconds = 0;
+    let watchInterval = null;
+
+    function updateWatch() {
+        let hrs = Math.floor(seconds / 3600);
+        let mins = Math.floor((seconds % 3600)/ 60);
+        let secs = seconds % 60;
+
+        document.getElementById("stopwatch").textContent =
+            String(hrs).padStart(2, '0') + ":" +
+            String(mins).padStart(2, '0') + ":" +
+            String(secs).padStart(2, '0');
+    }
+
+    function startWatch() {
+        if (watchInterval == null) {
+            watchInterval = setInterval(function() {
+                seconds++;
+                updateWatch();
+            }, 1000);
+        }
+    }
+
+    function stopWatch() {
+        clearInterval(watchInterval);
+        watchInterval = null;
+    }
+
+    function resetWatch() {
+        stopWatch();
+        seconds = 0;
+        updateWatch();
+    }
+
+    function updatelength() {
+        let value = document.getElementById("lengthSlider").value;
+        document.getElementById("lengthValue").textContent =
+            value + " cm";
+    }
+
+    function updateAngle() {
+        let angle = Number(document.getElementById("angleSlider").value);
+
+        document.getElementById("angleValue").textContent =
+            angle + "°";
+
+    let radians = angle * Math.PI / 180;
+    let x = 160 + 130 * Math.cos(radians);
+    let y = 160 - 130 * Math.sin(radians);
+
+    document.getElementById("angleLine").setAttribute("x2", x);
+    document.getElementById("angleLine").setAttribute("y2", y);
+}
+
+function updateWeight() {
+    let weight = document.getElementById("weightSlider").value;
+
+    document.getElementById("weightvalue").textContent = 
+    weight + " N";
+
+    document.getElementById("forceValue").textContent = weight;
+}
+
+function updateTemperature() {
+    let temp = document.getElementById("tempslider").value;
+    
+    document.getElementById("tempValue").textContent =
+    temp + "°C";
+
+    document.getElementById("tempFill").style.height =
+    temp + "%";
+}
+</script>
+
+</body>
+
+</html>

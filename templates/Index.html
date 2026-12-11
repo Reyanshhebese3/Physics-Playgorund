@@ -1,64 +1,124 @@
-<html>
-<!Doctype html>
-<html lang="eng">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name=" viewport" content="width=device=width"
-<title></title>Physics Playground</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Playground</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
+    <nav class="top-nav">
+        <div class="nav-brand">Physics Playground</div>
+
+        <div class="nav-links">
+            <a href="/">home</a>
+            <a href="/instruments">Instruments</a>
+            <a href="/about">About</a>
+        </div>
+
+        <button id="theme-toggle" onclick="toggleTheme()">
+            Dark mode
+    </nav>
 
     <header>
-        <h1>Physics Playground></h1>
-        <p>Explore physics through various ways and experiments</p>
+        <h1>PHYSICS PLAYGROUND</h1>
+        <p>Explore physics through experiments and simulations</p>
     </header>
 
     <nav>
         <a href="#home">Home</a>
         <a href="#experiments">Experiments</a>
         <a href="#instruments">Instruments</a>
-        <a href="#about">about</a>
+        <a href="#about">About</a>
     </nav>
+
     <main>
-        <section id = "home">
-            <h2>Welcoem to the physics playground</h2>
-            <p>Simulate various experiments</p>
+         <section id="home" class="hero">
+            <h1>EXPLORE THE WORLD OF PHYSICS</h1>
+            <p>
+                Discover the science behind everyday life.
+                Experiment, learn and understand physics
+                through interactive virtual experiments.
+            </p>
+            <button onclick="document.getElementById('experiments').scrollIntoView({behavior:'smooth'})">
+                START EXPLORING
+            </button>
         </section>
 
-        <section id="Experiments">
-            <h2>experiments</h2>
-            <p>choose an Experiment</p>
-            <div class="experiment-list">
-                <article>
-                    <h3>motion and gravity</h3>
-                    <p>Explore Gravity</p>
+        <section id="experiments">
+            <h2>EXPLORE EXPERIMENTS</h2>
+            <p>Choose an experiment to begin your journey.</p>
+
+            <div class="instrument-grid">
+
+                <article class="instrument-card">
+                    <h2>Motion and Gravity</h2>
+                    <p>Explore motion, acceleration and the effects of gravity.</p>
                 </article>
-                <article>
-                    <h3>Force</h3>
-                    <p>explore various types of forces</p>
+
+                <article class="instrument-card">
+                    <h2>Force</h2>
+                    <p>Understand different types of forces and their effects.</p>
                 </article>
+
+                <article class="instrument-card">
+                    <h2>Light</h2>
+                    <p>Discover reflection, refraction and the behaviour of light.</p>
+                </article>
+
             </div>
         </section>
 
         <section id="instruments">
-            <h2>Physical instruments</h2>
-            <ul>
-                <li>stopwatch</li>
-                <li>measuring scale</li>
-                <li>Protractor</li>
-                <li>Spring balance</li>
-                <li>thermometer</li>
-            </ul>
+            <h2>PHYSICS INSTRUMENTS</h2>
+            <p>Explore commonly used scientific instruments.</p>
+
+            <div class="instrument-grid">
+
+                <article class="instrument-card">
+                    <h2>Stopwatch</h2>
+                    <p>Measure time intervals accurately.</p>
+                    <a href="{{ url_for('instrument', name='stopwatch') }}">Simulate</a>
+                </article>
+
+                <article class="instrument-card">
+                    <h2>Measuring Scale</h2>
+                    <p>Measure the length of different objects.</p>
+                    <a href="{{ url_for('instrument', name='scale') }}">Simulate</a>
+                </article>
+
+                <article class="instrument-card">
+                    <h2>Protractor</h2>
+                    <p>Measure angles in degrees.</p>
+                    <a href="{{ url_for('instrument', name='protractor') }}">Simulate</a>
+                </article>
+
+                <article class="instrument-card">
+                    <h2>Spring Balance</h2>
+                    <p>Measure force using a spring.</p>
+                    <a href="{{ url_for('instrument', name='spring') }}">Simulate</a>
+                </article>
+
+                <article class="instrument-card">
+                    <h2>Thermometer</h2>
+                    <p>Measure temperature.</p>
+                    <a href="{{ url_for('instrument', name='thermometer') }}">Simulate</a>
+                </article>
+
+            </div>
         </section>
 
-    <section id="about"
-        <h2>About</h2>
-        <p>virtual labotray for physics</p>
-    </section>
+        <section id="about">
+            <h2>ABOUT PHYSICS PLAYGROUND</h2>
+            <p>A virtual laboratory designed to make learning physics interactive and interesting.</p>
+        </section>
 
     </main>
+
     <footer>
-        <p>Physics Playground</p>
+        <p>Physics Playground | Learn. Explore. Experiment.</p>
     </footer>
 
 </body>
