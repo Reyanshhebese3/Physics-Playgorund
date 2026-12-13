@@ -1,2 +1,17 @@
-# Physics-Playgorund
-This is a website where you can use different physics instrumetns like stopwatch, measuring scale etc. This is one fo my first porject made with css, html javascript as well as phython i used libaries like flask and jinja2 to make this i mainly used VS code. The UI is a darkish colour with small sign of white and there is a dark button and light button to change between the UI styles
+# Physics-Playground
+This is a website where you can use different physics instrumetns like stopwatch, measuring scale etc. I used a combination of coding laguages to make this website such as phyton, html, css adn also used multiple libaries like jinja2 and flask. I have encountered many problems during developments which made me learn more and gain more experience. 
+In order ot un it locally you have to 
+1. clone the repository
+2. type this inthe terminal inside vscode "cd Physics-Playgorund"
+3. install python
+4. run this python3 -m pip install flask4.
+5. then "python app.py"
+During this journey i learnt so many things like about trignometry( to make teh protractor), learnt how to use libaries liek flask, learnt to how deploy website using vercel, using github to commit changes and sync
+Main features in my webstie include
+1.Protractor
+2.stopwatch
+3.measuring scale
+4.thermometer
+5.Spring Balance
+Here are some screenshots
+
