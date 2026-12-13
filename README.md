@@ -16,4 +16,5 @@ Main features in my webstie include
 4.thermometer
 5.Spring Balance
 Here are some screenshots
+<img width="1819" height="828" alt="image" src="https://github.com/user-attachments/assets/2ab53f4e-2260-4a71-baa4-c06e0e47a41d" />
 
