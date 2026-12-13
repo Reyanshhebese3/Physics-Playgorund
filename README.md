@@ -10,5 +10,5 @@ Main features in my webstie include
 5.Spring Balance
 Here are some screenshots
 <img width="1819" height="828" alt="image" src="https://github.com/user-attachments/assets/2ab53f4e-2260-4a71-baa4-c06e0e47a41d" />
+<img width="1819" height="828" alt="image" src="https://github.com/user-attachments/assets/63aad947-fa98-41e2-9222-8be674b8b2df" />
 
-<img width="1819" height="828" alt="image" src="https://github.com/user-attachments/assets/c891bfd9-4f74-42ff-a3b9-8abe771a0cae" />
