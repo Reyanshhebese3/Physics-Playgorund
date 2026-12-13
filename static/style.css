@@ -7,14 +7,6 @@
  body {
     font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
-    background: linear-gradient(
-        180deg,
-        #1EACFC 0%,
-        #65c5f5 45%,
-        #FDFBFF 100%
-       
-
-    );
     color: #FFFFFF;
  }
 header {
@@ -214,6 +206,201 @@ button:hover {
 }
 
 #themeToggle {
-    background: $ffn52e
+    background: #ffb52e;
+    color: #18334a;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor:pointer;
 }
 
+body.dark-mode {
+    background: #101c2b;
+    color:white;
+}
+
+body.dark-mode .instrument-section,
+body.dark-mode .about-section,
+body.dark-mode .instrument-card {
+    background: #1e3044;
+    color: white;
+}
+
+@media (max-width: 650px) {
+    .top-nav {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+body {
+    background-color: #151515;
+    background-image: 
+        radial-gradient(circle at 20% 20%, #303030 0%, transparent 35%),
+        radial-gradient(circle at 80% 80%, #252525 0%, transparent 40%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.018) 0px,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+    color: #eeeeee;
+}
+
+.top-nav {
+    background: rgba(35, 35, 35, 0.08);
+    border-radius: 14px;
+    margin: 20px auto;
+    width: 92%;
+    padding: 20px 30px;
+}
+
+.nav-brand {
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    color: #ffffff;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #aaaaaa;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+main section {
+    margin: 35px 0;
+    padding: 35px;
+    background: rgba(45, 45, 45,0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+}
+
+main section p {
+    color: #b5b5b5;
+    line-height: 1.7;
+}
+
+.instrument-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.instrument-card {
+    background: rgba(75, 75, 75, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 15px;
+    padding: 25px;
+    transition: all 0.3s ease;
+}
+
+.instrument-card:hover {
+    transform: translateY(-7px);
+    background: rgba(95, 95, 95, 0.65);
+    border-color: rgba(255,255,255,0.25);
+}
+
+.instrument-card h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.instrument-card p {
+    color: #bdbdbd;
+}
+
+.instrument-card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #ffffff;
+    background: #e8e5dc;
+    padding: 10px 17px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.instrument-card a:hover {
+    background: #ffffff;
+    color: #171717;
+}
+
+button {
+    background: #e8e5dc;
+    color: #171717;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+body > nav:not(.top-nav) a:hover {
+    color: white;
+}
+
+footer {
+    color: #888888;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 50px;
+    padding: 30px;
+}
+
+@media(max-width:650px) {
+    main section {
+        padding: 22px;
+    }
+
+    .top-nav {
+        width: 95%;
+        padding: 18px;
+    }
+}
+
+#instruments .instrument-card h2 {
+    color: #ffffff !important;
+}
+
+#experiments {
+    display: none !important;
+}
+
+body > header {
+    display: none !important;
+}
+
+ body > nav:not(.top-nav) {
+    display: none !important;
+ }
