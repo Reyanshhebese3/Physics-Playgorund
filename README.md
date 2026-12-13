@@ -1,2 +1,2 @@
 # Physics-Playgorund
-This is a website where you can use different physics instrumetns like stopwatch, measuring scale etc. This is one fo my first porject made with css, html javascript as well as phython i used libaries like flask and jinja2 to make this i mainly used VS code
+This is a website where you can use different physics instrumetns like stopwatch, measuring scale etc. This is one fo my first porject made with css, html javascript as well as phython i used libaries like flask and jinja2 to make this i mainly used VS code. The UI is a darkish colour with small sign of white and there is a dark button and light button to change between the UI styles
