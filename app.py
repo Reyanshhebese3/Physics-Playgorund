@@ -14,6 +14,13 @@ instruments = {
 @app.route("/")
 def home():
     return render_template("index.html")
+@app.route("/about")
+def about():
+    return render_template("index.html")
+
+@app.route("/instruments")
+def instrument_page():
+    return render_template("index.hmtl")
 
 @app.route("/instrument/<name>")
 def instrument(name):

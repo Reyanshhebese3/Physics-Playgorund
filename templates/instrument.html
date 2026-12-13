@@ -221,6 +221,8 @@
         let value = document.getElementById("lengthSlider").value;
         document.getElementById("lengthValue").textContent =
             value + " cm";
+        document.getElementById("measuredObject").style.width =
+            (value * 8) + "px";
     }
 
     function updateAngle() {
@@ -238,16 +240,17 @@
 }
 
 function updateWeight() {
-    let weight = document.getElementById("weightSlider").value;
+    let weight = number(document.getElementById("weightSlider").value);
 
-    document.getElementById("weightvalue").textContent = 
-    weight + " N";
+    document.getElementById("weightValue").textContent = weight + " N";
 
     document.getElementById("forceValue").textContent = weight;
+
+    document.getElementById("weightValue").style.color = "#18334a";
 }
 
 function updateTemperature() {
-    let temp = Number(document.getElementById("tempslider").value)
+    let temp = Number(document.getElementById("tempSlider").value)
     
     document.getElementById("tempValue").textContent =
     temp + "°C";
